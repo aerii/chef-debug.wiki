@@ -2,7 +2,7 @@
 
 ## Description
 
-The Chef Zero shell can be used for debugging Chef code. This cookbook automatically provides the initial configurations necessary to get the shell running on Linux-based and Windows-based virtual machines within a repeatable environment.
+The Chef Zero shell can be used for debugging Chef code. This cookbook automatically provides the initial configurations necessary to get the shell running on Linux-based and Windows-based virtual machines to be used in reproducible/repeatable environment.
 
 ## Calling the Coden
 In Linux, to run the chef-zero shell as a daemon, run the bash command in root:
