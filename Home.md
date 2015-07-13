@@ -27,6 +27,47 @@ In Windows, to run the chef-zero shell in the background, run the batch command:
 
 In Windows, to stop the chef-zero shell, close the command prompt.
 
+# Demo
+
+## Description
+
+The Chef Zero shell allows debugging through close inspection of the code, by loading specific recipes in the run list. The default recipe is `recipe[chef_debug::default]`. The breakpoint resource can be used to break in the recipe at specific locations. The syntax for a breakpoint resource is:
+
+```ruby
+breakpoint 'name' do
+  action :break
+end
+```
+
+## Problem Scenario
+
+Solving a logical error on a Linux CentOS platform by stepping through the code line-by-line.
+The node["weather"] says that it is "Rain" when it should be "Sunny".
+
+## Solving step-by-step
+
+1. Enter vagrant through kitchen: `kitchen login`
+1. Change to root: `sudo su -`
+1. Initialize the debugging shell: `debug.sh`
+1. Inspect the platform: `node["fqdn"]`
+1. Inspect the weather node: `node["weather"]`
+   The output shows that it is => "Rain".
+1. Initiate the chef-client: `run_chef`
+   The program is run until the first breakpoint, at chef_debug::debug line 11.
+1. To step through the code: `chef_run.step`
+   The program steps to the next breakpoint, at chef_debug::debug line 20.
+   The output is => 6 because it skipped six lines.
+1. To resume the code: `chef_run.resume`
+   The output shows that the node["weather"] was set twice.
+   On line 18 it was set to "Sunny" but the value was overwritten on line 26 to "Rain".
+1. Comment out line 26: `#`
+1. To exit the debugging shell: `exit`
+1. Before exiting vagrant, check if chef-zero is still running: `ps aux | grep chef`
+1. To stop chef-zero: `stop_debug.sh`
+1. To exit root/vagrant: `exit`
+1. Re-converge kitchen: `kitchen converge`
+1. Repeat and then node["weather"] should now be "Sunny"
+
 # Configurations
 
 ## `knife.rb`
