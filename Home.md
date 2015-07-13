@@ -25,10 +25,7 @@ In Windows, to run the chef-zero shell in the background, run the batch command:
   debug.ps1
 ```
 
-In Windows, to stop the chef-zero shell, close the command prompt (optional: run the command):
-```ruby
-  stop_debug.ps1
-```
+In Windows, to stop the chef-zero shell, close the command prompt.
 
 # Configurations
 
