@@ -36,16 +36,16 @@ The file is used to specify the chef-repo-specific configuration details for kni
 The file is used to specify the configuration details for the chef-client.
 
 ## `debug.sh`
-In Linux, the bash file to initiate the debugging shell.
+In Linux, call to the bash file initiates the debugging shell.
 
 ## `stop_debug.sh`
-In Linux, the bash file to terminate the running debugging shell.
+In Linux, call to the bash file terminates the running debugging shell.
 
 ## `debug.ps1`
-In Windows, the powershell file to initiate the debugging shell.
+In Windows, call to the powershell file initiates the debugging shell.
 
 ## `stop_debug.ps1`
-In Windows, the powershell file to terminate the running debugging shell.
+In Windows, call to the powershell file is optional and can be edited to terminate the debugging shell.
 
 ## `debug.rb`
 The recipe is used to determine the virtual machine's platform and has some test debugging code.
