@@ -46,27 +46,34 @@ The node["weather"] says that it is "Rain" when it should be "Sunny".
 
 ## Solving step-by-step
 
-1. Enter vagrant through kitchen: `kitchen login`
-1. Change to root: `sudo su -`
-1. Initialize the debugging shell: `debug.sh`
-1. Inspect the platform: `node["fqdn"]`
-1. Inspect the weather node: `node["weather"]`
-   The output shows that it is => "Rain".
-1. Initiate the chef-client: `run_chef`
-   The program is run until the first breakpoint, at chef_debug::debug line 11.
-1. To step through the code: `chef_run.step`
-   The program steps to the next breakpoint, at chef_debug::debug line 20.
-   The output is => 6 because it skipped six lines.
-1. To resume the code: `chef_run.resume`
-   The output shows that the node["weather"] was set twice.
-   On line 18 it was set to "Sunny" but the value was overwritten on line 26 to "Rain".
-1. Comment out line 26: `#`
+1. Enter vagrant through kitchen: `kitchen login` <br>
+1. Change to root: `sudo su -` <br>
+1. Initialize the debugging shell: `debug.sh` <br>
+1. Inspect the platform: `node["fqdn"]` <br>
+   The output shows that it is CentOS **=> "default-centos-66"**. <br>
+1. Inspect the weather node: `node["weather"]` <br>
+   The output shows that it is **=> "Rain"**. <br>
+1. Initiate the chef-client: `run_chef` <br>
+   The program is run until the first breakpoint, at chef_debug::debug line 11. <br>
+1. To step through the code: `chef_run.step` <br>
+   The program steps to the next breakpoint, at chef_debug::debug line 20. <br>
+   The output is **=> 6** because it skipped six lines. <br>
+1. To resume the code: `chef_run.resume` <br>
+   The output shows that the node["weather"] was set twice. <br>
+   On line 18 it was set to "Sunny" but the value was overwritten on line 26 to "Rain". <br>
+1. Comment out line 26 in chef_debug::debug.rb using: `#`
 1. To exit the debugging shell: `exit`
-1. Before exiting vagrant, check if chef-zero is still running: `ps aux | grep chef`
-1. To stop chef-zero: `stop_debug.sh`
-1. To exit root/vagrant: `exit`
-1. Re-converge kitchen: `kitchen converge`
-1. Repeat and then node["weather"] should now be "Sunny"
+1. Before exiting vagrant, check if chef-zero is still running: `ps aux | grep chef-zero` <br>
+   The first line in the output shows that chef-zero is still running: <br>
+   **root      7025  ?        Sl   01:29   0:00 /opt/chef/embedded/bin/ruby /opt/chef/embedded/bin/chef-zero -d<br>**
+   **root      7283  pts/0    S+   01:36   0:00 grep chef-zero**
+1. To stop chef-zero: `stop_debug.sh` <br>
+   This is necessary in order to re-converge kitchen for Linux platforms.
+1. Running the command again, shows that chef-zero daemon has stopped: `ps aux | grep chef-zero` <br>
+   **root   7294  pts/0    S+   01:39   0:00 grep chef-zero**
+1. To exit root/vagrant: `exit` <br>
+1. Re-converge kitchen to update changes: `kitchen converge` <br>
+1. Repeat and then node["weather"] should now be => "Sunny". <br>
 
 # Configurations
 
