@@ -4,33 +4,6 @@
 
 The Chef Zero shell can be used for debugging Chef code. This cookbook automatically provides the initial configurations necessary to get the shell running on temporary Linux-based and Windows-based virtual machines used in reproducible/repeatable environments for virtual boxes, such as VirtualBox.
 
-## Calling the Code
-In Linux, to run the chef-zero shell as a daemon, run the bash command in root:
-```ruby
-  debug.sh
-```
-
-In Linux, to see if the chef-zero shell is running as a daemon in the background:
-```ruby
-  ps aux | grep chef
-```
-
-In Linux, to stop the chef-zero shell daemon, run the command:
-```ruby
-  stop_debug.sh
-```
-
-In Windows, to run the chef-zero shell in the background, run the batch command:
-```ruby
-  debug.ps1
-```
-
-In Windows, to stop the chef-zero shell, close the command prompt.
-
-# Demo
-
-## Description
-
 The Chef Zero shell allows debugging through close inspection of the code, by loading specific recipes in the run list. The default recipe is `recipe[chef_debug::default]`. The breakpoint resource can be used to break in the recipe at specific locations. The syntax for a breakpoint resource is:
 
 ```ruby
@@ -74,6 +47,31 @@ The node["weather"] says that it is "Rain" when it should be "Sunny".
 1. To exit root/vagrant: `exit` <br>
 1. Re-converge kitchen to update changes: `kitchen converge` <br>
 1. Repeat and then node["weather"] should now be => "Sunny". <br>
+
+## Calling the Code
+In Linux, to run the chef-zero shell as a daemon, run the bash command in root:
+```ruby
+  debug.sh
+```
+
+In Linux, to see if the chef-zero shell is running as a daemon in the background:
+```ruby
+  ps aux | grep chef
+```
+
+In Linux, to stop the chef-zero shell daemon, run the command:
+```ruby
+  stop_debug.sh
+```
+
+In Windows, to run the chef-zero shell in the background, run the batch command:
+```ruby
+  debug.ps1
+```
+
+In Windows, to stop the chef-zero shell, close the command prompt.
+
+# Demo
 
 # Configurations
 
